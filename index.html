@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora de perímetros (LED Flex)</title>
+  <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1>Calculadora de perímetros (LED Flex)</h1>
+  <p>Sube/enlaza tu fuente, define tamaño en pt y escala. Se listan perímetros de cada carácter, diferenciando <b>contorno exterior</b> y <b>huecos</b>.</p>
+
+  <div class="app">
+    <div class="card controls">
+      <div class="row">
+        <div>
+          <label for="fontFile">Fuente local</label>
+          <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" />
+        </div>
+        <div>
+          <label for="fontUrl">o URL</label>
+          <input type="text" id="fontUrl" placeholder="https://…/Tobogan-Heavy.ttf" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div>
+          <label for="fontPt">Tamaño (pt)</label>
+          <input type="number" id="fontPt" value="1000" />
+        </div>
+        <div>
+          <label for="steps">Precisión curva</label>
+          <input type="number" id="steps" value="60" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div>
+          <label for="scaleX">Escala X (%)</label>
+          <input type="number" id="scaleX" value="100" />
+        </div>
+        <div>
+          <label for="scaleY">Escala Y (%)</label>
+          <input type="number" id="scaleY" value="250" />
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <label for="textInput">Texto / caracteres</label>
+        <textarea id="textInput">0123456789</textarea>
+      </div>
+      <div style="margin-top:10px">
+        <label for="dedupe"><input type="checkbox" id="dedupe" checked> Consolidar duplicados</label>
+      </div>
+      <div class="btns" style="margin-top:12px">
+        <button id="loadFontBtn">Cargar fuente</button>
+        <button id="calcBtn" disabled>Calcular</button>
+        <button id="copyBtn" class="secondary" disabled>Copiar</button>
+        <button id="csvBtn" class="secondary" disabled>Exportar CSV</button>
+      </div>
+      <p class="hint">Las longitudes se muestran en centímetros. Incluyen contorno externo y huecos.</p>
+    </div>
+
+    <div class="previewWrap">
+      <div class="card">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px">
+          <strong>Resultados</strong>
+          <span class="badge" id="fontMeta">Fuente: —</span>
+        </div>
+        <div style="overflow:auto">
+          <table id="resultsTbl">
+            <thead>
+              <tr>
+                <th>Carácter</th>
+                <th>Cantidad</th>
+                <th>Huecos (cm)</th>
+                <th>Contorno Ext. (cm)</th>
+                <th>Total (cm)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="totals">
+            <div id="grandCount">0 caracteres</div>
+            <div id="grandCm">Total: 0.00 cm</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <strong>Previsualización</strong>
+        <div class="svgBox">
+          <svg id="preview" width="800" height="300" viewBox="0 0 800 300"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
